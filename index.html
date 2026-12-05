@@ -1,0 +1,383 @@
+﻿<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth" data-scheme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#040405" />
+  <title>Insanesec</title>
+  <meta name="description" content="Premium private software. Instant delivery, fast updates and real support." />
+  <meta property="og:site_name" content="Insanesec" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Insanesec" />
+  <meta property="og:description" content="Premium private software. Instant delivery, fast updates and real support." />
+  <meta property="og:image" content="assets/robrun.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Insanesec" />
+  <meta name="twitter:description" content="Premium private software. Instant delivery, fast updates and real support." />
+  <meta name="twitter:image" content="assets/robrun.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link href="built.css" rel="stylesheet" />
+  <link href="styles.css" rel="stylesheet" />
+  <style id="theme-styles">
+    :root {
+      --cl-accent: 255,10,42;
+      --cl-on-accent: 255,255,255;
+      --cl-success: 26,127,55;
+      --cl-warning: 154,103,0;
+      --cl-error: 181,0,6;
+      --cl-overlay: rgba(5,7,11, 0.6);
+      --ff-heading: 'Chakra Petch', ui-sans-serif, system-ui, sans-serif;
+      --ff-body: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+      --fw-heading: 600;
+      --fw-body: 400;
+      --heading-scale: 1.125;
+      --radius-card: 0px;
+      --radius-input: 0px;
+      --radius-badge: 0px;
+      --radius-button: 0px;
+      --border-w: 1px;
+      --shadow-card: var(--shadow-preset-sm);
+      --shadow-button: var(--shadow-preset-sm);
+      --shadow-nav: var(--shadow-preset-none);
+      --shadow-modal: var(--shadow-preset-md);
+      --section-py: 80px;
+      --section-gap: 0px;
+      --container-max: 1360px;
+      --density: 1;
+      --card-pad: calc(1.25rem * var(--density));
+      --grid-gap: calc(1.25rem * var(--density));
+      --dur: 200ms;
+      --product-card-image-aspect-ratio: 16/9;
+      --product-page-image-aspect-ratio: 16/9;
+      --group-card-image-aspect-ratio: 16/9;
+      --blog-card-image-aspect-ratio: 16/9;
+      --product-image-fit: cover;
+      --group-image-fit: cover;
+    }
+    [data-scheme="dark"], html[data-scheme="dark"] {
+      color-scheme: dark;
+      --cl-background: 4,4,5;
+      --cl-surface: 11,11,14;
+      --cl-surface-raised: 18,18,22;
+      --cl-t-primary: 236,236,240;
+      --cl-t-muted: 125,125,136;
+      --cl-border: rgba(36,16,20, 0.12);
+    }
+    html { font-size: 16px; color-scheme: dark; background-color: #040405; scroll-behavior: smooth; }
+    body { font-family: var(--ff-body); font-weight: var(--fw-body); margin: 0; }
+    h1, h2, h3, h4, h5, h6 { font-family: var(--ff-heading); font-weight: var(--fw-heading); }
+  </style>
+</head>
+<body class="sa-tpl-shop bg-background text-t-primary dSR relative">
+  <div class="flex flex-col justify-between min-h-screen relative z-[1]" id="app">
+    <div>
+      <header class="sa-header sticky top-0 z-[5]">
+        <nav class="navbar component sa-navbar sa-navbar--classic relative" id="navbar">
+          <div class="bg-background/85 backdrop-blur border-b border-theme shadow-nav">
+            <div class="wrap flex items-center gap-6 h-16">
+              <a href="#" class="sa-navbar-logo flex items-center gap-2.5 min-w-0 shrink-0" aria-label="Insanesec home">
+                <span class="font-heading font-semibold text-t-primary truncate">Insanesec</span>
+              </a>
+
+              <div class="hidden lg:flex items-center gap-1 ml-auto">
+                <a href="#products" class="sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5">Products</a>
+                <a href="#status" class="sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5">Status</a>
+                <a href="#reviews" class="sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5">Reviews</a>
+                <a href="https://discord.com" target="_blank" rel="noopener" class="sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5">Discord</a>
+                <a href="#products" class="sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5">Shop</a>
+              </div>
+
+              <div class="flex items-center gap-1.5 ml-auto lg:ml-0">
+                <span class="hidden lg:inline-flex">
+                  <div class="currency-selector relative" id="currency-desktop">
+                    <button type="button" id="currency-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Change currency" class="flex items-center font-medium text-t-primary rounded-btn border border-theme bg-t-primary/5 hover:bg-t-primary/10 transition-colors duration-theme gap-1.5 h-9 px-3 text-sm">
+                      <span id="currency-symbol">€</span>
+                      <svg xmlns="http://www.w3.org/2000/svg" id="currency-caret" class="size-3.5 text-t-muted transition-transform duration-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                    </button>
+                    <div id="currency-menu" role="listbox" aria-label="Currency" class="absolute right-0 top-full mt-2 z-40 w-48 max-h-72 overflow-y-auto hide-scrollbar rounded-card border border-theme bg-surface-raised shadow-modal p-1" style="display:none;">
+                      <button type="button" role="option" data-currency="EUR" data-symbol="€" data-rate="1" class="currency-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-input text-sm text-left transition-colors duration-theme bg-accent-500/10 text-accent-500 font-medium">
+                        <span class="inline-flex items-center justify-center min-w-9 px-1.5 py-px rounded bg-t-primary/5 text-xs text-t-muted shrink-0">€</span>
+                        <span class="uppercase truncate">eur</span>
+                        <span class="ml-auto text-xs font-normal text-t-muted shrink-0 currency-default">Default</span>
+                        <svg class="ml-auto size-3.5 shrink-0 currency-check" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                      <button type="button" role="option" data-currency="USD" data-symbol="$" data-rate="1.08" class="currency-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-input text-sm text-left transition-colors duration-theme text-t-primary hover:bg-t-primary/5">
+                        <span class="inline-flex items-center justify-center min-w-9 px-1.5 py-px rounded bg-t-primary/5 text-xs text-t-muted shrink-0">$</span>
+                        <span class="uppercase truncate">usd</span>
+                        <svg class="ml-auto size-3.5 shrink-0 currency-check" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                      <button type="button" role="option" data-currency="GBP" data-symbol="£" data-rate="0.86" class="currency-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-input text-sm text-left transition-colors duration-theme text-t-primary hover:bg-t-primary/5">
+                        <span class="inline-flex items-center justify-center min-w-9 px-1.5 py-px rounded bg-t-primary/5 text-xs text-t-muted shrink-0">£</span>
+                        <span class="uppercase truncate">gbp</span>
+                        <svg class="ml-auto size-3.5 shrink-0 currency-check" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                      <button type="button" role="option" data-currency="CAD" data-symbol="C$" data-rate="1.47" class="currency-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-input text-sm text-left transition-colors duration-theme text-t-primary hover:bg-t-primary/5">
+                        <span class="inline-flex items-center justify-center min-w-9 px-1.5 py-px rounded bg-t-primary/5 text-xs text-t-muted shrink-0">C$</span>
+                        <span class="uppercase truncate">cad</span>
+                        <svg class="ml-auto size-3.5 shrink-0 currency-check" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                      <button type="button" role="option" data-currency="AUD" data-symbol="A$" data-rate="1.66" class="currency-option w-full flex items-center gap-2.5 px-2.5 py-2 rounded-input text-sm text-left transition-colors duration-theme text-t-primary hover:bg-t-primary/5">
+                        <span class="inline-flex items-center justify-center min-w-9 px-1.5 py-px rounded bg-t-primary/5 text-xs text-t-muted shrink-0">A$</span>
+                        <span class="uppercase truncate">aud</span>
+                        <svg class="ml-auto size-3.5 shrink-0 currency-check" style="display:none" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+                      </button>
+                    </div>
+                  </div>
+                </span>
+
+                <button type="button" id="cart-btn" class="sa-navbar-cart relative p-2 rounded-btn text-t-muted hover:text-t-primary hover:bg-t-primary/5 transition-colors duration-theme" aria-label="Open cart">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                  <span id="cart-count" class="absolute -top-0.5 -right-0.5 min-w-4 h-4 px-0.5 rounded-badge bg-accent-500 text-on-accent text-[10px] leading-4 text-center font-semibold" style="display:none;">0</span>
+                </button>
+
+                <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-btn text-t-primary hover:bg-t-primary/5 transition-colors duration-theme" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
+                  <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                  <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="mobile-menu" class="mobile-menu absolute top-full left-4 right-4 z-20 mt-2 rounded-card border border-theme bg-surface-raised shadow-modal p-3 lg:hidden" style="display:none;">
+            <div class="flex flex-col">
+              <a href="#products" class="mobile-nav-link sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5 block w-full">Products</a>
+              <a href="#status" class="mobile-nav-link sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5 block w-full">Status</a>
+              <a href="#reviews" class="mobile-nav-link sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5 block w-full">Reviews</a>
+              <a href="https://discord.com" target="_blank" rel="noopener" class="mobile-nav-link sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5 block w-full">Discord</a>
+              <a href="#products" class="mobile-nav-link sa-navbar-link px-3 py-2 rounded-btn text-sm font-medium transition-colors duration-theme text-t-muted hover:text-t-primary hover:bg-t-primary/5 block w-full">Shop</a>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-t border-theme mt-3 pt-3">
+              <div class="text-sm text-t-muted">Currency: <span id="mobile-currency-label">EUR (€)</span></div>
+            </div>
+          </div>
+        </nav>
+      </header>
+
+      <div class="components">
+        <section id="insanesec-home" class="component isec" data-component-id="insanesec-home">
+          <div id="isec-splash" class="isec-splash" aria-hidden="true">
+            <div class="sl">INSANE<b>SEC</b></div>
+            <div class="sp" id="isec-sp">0%</div>
+            <div class="sb"><i id="isec-sbi"></i></div>
+            <div class="sc" id="isec-sc"></div>
+          </div>
+          <canvas id="isec-fx" class="isec-fx" aria-hidden="true"></canvas>
+          <div class="isec-cur" id="isec-cur" aria-hidden="true"></div>
+          <div class="isec-progress" id="isec-progress" aria-hidden="true"></div>
+
+          <div class="hero">
+            <div class="kick"><i></i>SYSTEM ONLINE // INSTANT DELIVERY</div>
+            <h1><span class="gl" data-t="DOMINATE">DOMINATE</span><em>EVERYTHING</em></h1>
+            <p>Premium private software. Instant delivery, fast updates and real support.</p>
+            <div class="cta">
+              <a class="btn" href="#products">Browse products</a>
+              <a class="btn o" href="#status">Live status</a>
+            </div>
+            <div class="scene" aria-hidden="true">
+              <svg class="esv" viewBox="0 0 600 540" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="isec-mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#262630"/><stop offset="1" stop-color="#0b0b10"/></linearGradient>
+                  <radialGradient id="isec-fl"><stop offset="0" stop-color="#ff0a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff0a2a" stop-opacity="0"/></radialGradient>
+                  <g id="isec-man">
+                    <g fill="url(#isec-mg)" stroke="#4a1520" stroke-width="1.2">
+                      <circle cx="50" cy="24" r="15"/>
+                      <path d="M30 46Q50 38 70 46L76 112 62 118 60 150H40L38 118 24 112Z"/>
+                      <path d="M40 150L36 232H50L52 164 56 232H68L60 150Z"/>
+                      <path d="M24 70L8 102 56 98 94 84 92 74 52 84Z"/>
+                    </g>
+                    <path class="sk" d="M50 24V42M30 50H70M30 50L22 80 14 100M70 50L76 82 90 80M50 42V120M50 120L42 180 42 230M50 120L58 180 58 230" fill="none" stroke="#ff0a2a" stroke-width="1.6" stroke-linecap="round"/>
+                    <g class="bx" fill="none" stroke="#ff0a2a"><rect x="-8" y="-12" width="116" height="256" fill="rgba(255,10,42,.05)" stroke-width=".8" opacity=".6"/><path d="M-8 10V-12H14M86 -12H108V10M-8 222V244H14M86 244H108V222" stroke-width="3"/></g>
+                    <rect x="-18" y="-12" width="4" height="256" fill="#1d1d24"/><rect x="-18" y="70" width="4" height="174" fill="#2dff8a"/>
+                  </g>
+                </defs>
+                <ellipse cx="300" cy="415" rx="290" ry="34" fill="url(#isec-fl)"/>
+                <use href="#isec-man" transform="translate(70 150) scale(1.05)"/>
+                <use href="#isec-man" transform="translate(270 210) scale(.8)"/>
+                <use href="#isec-man" transform="translate(420 250) scale(.62)"/>
+                <g class="lab"><rect x="58" y="108" width="112" height="18" fill="#ff0a2a"/><text x="64" y="121">ENEMY · 42m</text>
+                  <rect x="258" y="174" width="96" height="16" fill="#ff0a2a"/><text x="264" y="186">ENEMY · 71m</text>
+                  <rect x="410" y="222" width="84" height="14" fill="#ff0a2a"/><text x="415" y="233" style="font-size:9px">ENEMY · 118m</text></g>
+              </svg>
+              <div class="mn">
+                <div class="mh"><span>INSANESEC</span><span>v2.4</span></div>
+                <div class="mt"><b class="on">AIM</b><b>ESP</b><b>MISC</b></div>
+                <div class="mr on" data-toggle><span>Aimbot</span><i class="tg"></i></div>
+                <div class="mr on" data-toggle><span>Box ESP</span><i class="tg"></i></div>
+                <div class="mr on" data-toggle><span>Skeleton</span><i class="tg"></i></div>
+                <div class="mr on" data-toggle><span>Health bar</span><i class="tg"></i></div>
+                <div class="mr" data-toggle><span>Radar</span><i class="tg"></i></div>
+                <div class="sv"><span>FOV</span><span>90</span></div><div class="sl2"><i style="width:62%"></i></div>
+                <div class="sv"><span>Smoothing</span><span>4.0</span></div><div class="sl2"><i style="width:38%"></i></div>
+              </div>
+            </div>
+            <div class="hud">UPTIME <b>99.9%</b><br>DELIVERY <b>INSTANT</b><br>SUPPORT <b>24/7</b></div>
+          </div>
+
+          <div class="strip">
+            <div><strong data-n="12000">0</strong><span>Customers</span></div>
+            <div><strong data-n="4800">0</strong><span>Reviews</span></div>
+            <div><strong data-n="99">0</strong><span>% Uptime</span></div>
+            <div><strong data-n="24">0</strong><span>Hr Support</span></div>
+          </div>
+
+          <section class="rrs" id="shop">
+            <div class="rr">
+              <img alt="ROB RUN" src="assets/robrun.webp">
+              <div class="eb"></div>
+              <div class="el">ROB RUN · TARGET LOCKED</div>
+              <div class="ld">
+                <div class="lh"><span>INSANESEC LOADER</span><span>v2.4</span></div>
+                <div class="lr"><span>Game</span><b>ROB RUN</b></div>
+                <div class="lr"><span>Status</span><b class="ok2">● Undetected</b></div>
+                <div class="lp"><i></i></div>
+                <div class="lr"><span>Loading modules...</span><b>▶</b></div>
+                <div class="lb">LOAD</div>
+              </div>
+              <div class="ti">ROB RUN<em>x InsaneSec</em></div>
+              <div class="tx">Weekly, monthly and lifetime keys with instant delivery. From €15.</div>
+              <div class="rb"><a class="btn" href="#products">Get access</a><a class="btn o" href="#status">Status</a></div>
+            </div>
+          </section>
+
+          <section class="wrap" id="products">
+            <h2 class="h">Choose your <b>plan</b></h2>
+            <div class="sub" id="products-sub">// ROB RUN ACCESS · PRICES IN EUR</div>
+            <div class="grid">
+              <article class="card">
+                <svg class="sil" viewBox="-20 -16 140 270" aria-hidden="true"><use href="#isec-man"/></svg>
+                <div class="tp"><span>ROB RUN</span><span class="st">UNDETECTED</span></div>
+                <h3>Weekly Key</h3>
+                <ul><li>Instant key delivery</li><li>7 days of access</li><li>Discord support</li></ul>
+                <div class="bt">
+                  <div><b class="price" data-eur="15">€15</b><br><small>/ WEEK</small></div>
+                  <button type="button" class="btn add-to-cart" data-name="ROB RUN - Weekly Key" data-eur="15">Add to cart</button>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="sil" viewBox="-20 -16 140 270" aria-hidden="true"><use href="#isec-man"/></svg>
+                <div class="tp"><span>ROB RUN</span><span class="st">UNDETECTED</span></div>
+                <h3>Monthly Key</h3>
+                <ul><li>Instant key delivery</li><li>30 days of access</li><li>Discord support</li></ul>
+                <div class="bt">
+                  <div><b class="price" data-eur="25">€25</b><br><small>/ MONTH</small></div>
+                  <button type="button" class="btn add-to-cart" data-name="ROB RUN - Monthly Key" data-eur="25">Add to cart</button>
+                </div>
+              </article>
+              <article class="card">
+                <svg class="sil" viewBox="-20 -16 140 270" aria-hidden="true"><use href="#isec-man"/></svg>
+                <div class="tp"><span>ROB RUN</span><span class="st">UNDETECTED</span></div>
+                <h3>Lifetime Key</h3>
+                <ul><li>Instant key delivery</li><li>One payment, no renewals</li><li>Discord support</li></ul>
+                <div class="bt">
+                  <div><b class="price" data-eur="125">€125</b><br><small>/ LIFETIME</small></div>
+                  <button type="button" class="btn add-to-cart" data-name="ROB RUN - Lifetime Key" data-eur="125">Add to cart</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="wrap" id="how">
+            <h2 class="h">How it <b>works</b></h2>
+            <div class="sub">// 3 STEPS</div>
+            <div class="how">
+              <div><i>01</i><h3>Pick a plan</h3><p>Choose a weekly, monthly or lifetime key and add it to your cart.</p></div>
+              <div><i>02</i><h3>Pay securely</h3><p>Checkout and payment are handled securely at checkout.</p></div>
+              <div><i>03</i><h3>Get your key</h3><p>Your key is delivered instantly to your email and your order page.</p></div>
+            </div>
+          </section>
+
+          <section class="wrap" id="compare">
+            <h2 class="h">Compare <b>plans</b></h2>
+            <div class="sub" id="compare-sub">// PRICES IN EUR</div>
+            <div style="overflow-x:auto">
+              <table class="tbl">
+                <tr><th>PLAN</th><th>PRICE</th><th>ACCESS</th><th>COST PER DAY</th></tr>
+                <tr><td>Weekly Key</td><td class="price" data-eur="15">€15</td><td>7 days</td><td class="price-per-day" data-eur="15" data-days="7">€2.14 / day</td></tr>
+                <tr><td>Monthly Key</td><td class="price" data-eur="25">€25</td><td>30 days</td><td class="price-per-day" data-eur="25" data-days="30">€0.83 / day</td></tr>
+                <tr><td>Lifetime Key</td><td class="price" data-eur="125">€125</td><td>Forever</td><td>One payment</td></tr>
+              </table>
+            </div>
+          </section>
+
+          <section class="wrap" id="status">
+            <h2 class="h">Live <b>Status</b></h2>
+            <div class="sub">// UPDATED IN REAL TIME</div>
+            <table class="tbl">
+              <tr><th>PRODUCT</th><th>STATUS</th><th>LAST UPDATE</th></tr>
+              <tr><td>ROB RUN</td><td class="st">UNDETECTED</td><td>Live</td></tr>
+            </table>
+          </section>
+
+          <section id="reviews" class="mq" aria-label="Reviews">
+            <div>
+              <span><b>★★★★★</b>Instant delivery, works perfect.</span>
+              <span><b>★★★★★</b>Best support I've had.</span>
+              <span><b>★★★★★</b>Fast updates after patch.</span>
+              <span><b>★★★★★</b>Worth every penny.</span>
+              <span><b>★★★★★</b>Instant delivery, works perfect.</span>
+              <span><b>★★★★★</b>Best support I've had.</span>
+              <span><b>★★★★★</b>Fast updates after patch.</span>
+              <span><b>★★★★★</b>Worth every penny.</span>
+            </div>
+          </section>
+
+          <footer class="site-footer">
+            <div class="fl">
+              <a href="#" data-lg="tos">Terms of Service</a>
+              <a href="#" data-lg="ref">Refund Policy</a>
+              <a href="#" data-lg="pri">Privacy Policy</a>
+              <a href="#" data-lg="faq">FAQ</a>
+              <a href="https://discord.com" target="_blank" rel="noopener">Discord</a>
+            </div>
+            <div class="copy">© INSANESEC // ALL RIGHTS RESERVED</div>
+          </footer>
+
+          <div class="lgo" id="isec-legal" aria-hidden="true">
+            <div class="lgp" role="dialog" aria-modal="true" aria-label="Legal information">
+              <button class="lgx" type="button" id="isec-legal-close">CLOSE</button>
+              <div id="isec-legal-body"></div>
+            </div>
+          </div>
+          <button class="btt" id="isec-top" type="button" aria-label="Back to top">↑</button>
+
+          <template id="isec-lg-tos"><h2>Terms of Service</h2><h3>1. Acceptance</h3><p>By buying from or using InsaneSec you agree to these terms. If you do not agree, do not purchase.</p><h3>2. Eligibility</h3><p>You must be at least 18 years old, or the age of majority where you live, to purchase.</p><h3>3. Products and delivery</h3><p>All products are digital. Keys are delivered electronically after payment is confirmed, usually instantly. Make sure you enter a correct email address at checkout.</p><h3>4. Use at your own risk</h3><p>Using third-party software may break the rules of the game it is used with and may lead to action against your account, including bans. You are fully responsible for how you use our products. We do not guarantee that any product will stay undetected or keep working at all times, and the status shown on this site can change without notice.</p><h3>5. Licence and restrictions</h3><p>Each key is for one person. You may not share, resell, leak, reverse engineer or redistribute keys or software. Doing so ends your access without a refund.</p><h3>6. Payments</h3><p>Prices are shown in EUR. Payments are handled securely and we never see your full payment details.</p><h3>7. Termination</h3><p>We may suspend or end your access if you break these terms, abuse support, or start a chargeback or payment dispute without contacting us first.</p><h3>8. Limitation of liability</h3><p>To the maximum extent allowed by law, InsaneSec is not liable for lost accounts, lost items, bans, downtime or any indirect loss resulting from use of our products. Our total liability is limited to the amount you paid for the product in question.</p><div class="nt">Questions? Reach us on Discord.</div></template>
+          <template id="isec-lg-ref"><h2>Refund Policy</h2><h3>Digital goods</h3><p>Because our products are digital and delivered instantly, all sales are final once a key has been delivered, except in the cases below.</p><h3>When we will refund</h3><p>A key that was never delivered or does not work after our support has tried to fix it. A duplicate or mistaken charge. A product that is marked as not working or being updated at the time of purchase and stays unusable.</p><h3>When we will not refund</h3><p>Bans or account actions in a game. Changing your mind after delivery. Keys that have been activated and used. Incorrect email addresses entered at checkout.</p><h3>How to ask</h3><p>Open a ticket on Discord within 24 hours of purchase with your order ID and a description of the problem. Approved refunds go back to the original payment method.</p></template>
+          <template id="isec-lg-pri"><h2>Privacy Policy</h2><h3>What we collect</h3><p>Your email address and order details needed to deliver your purchase and give support. Payment information is collected and processed by the payment provider, not by us.</p><h3>How we use it</h3><p>To deliver your keys, provide support, prevent fraud and abuse, and meet legal obligations. We do not sell your personal data.</p><h3>Browser storage</h3><p>This site stores small items in your browser, such as your cart/selection preferences.</p><h3>Your rights</h3><p>You can ask to see, correct or delete your personal data by contacting us on Discord.</p></template>
+          <template id="isec-lg-faq"><h2>FAQ</h2><h3>How do I get my key?</h3><p>Instantly after payment is confirmed. It is shown on your order page and sent to the email you used at checkout.</p><h3>Which plan should I choose?</h3><p>Weekly and monthly keys expire after their time is up. The lifetime key is a single payment with no renewals.</p><h3>Is it safe to use?</h3><p>No software is ever 100% risk free. Check the status table on this page before you buy, and read our Terms of Service.</p><h3>I need help</h3><p>Open a ticket on our Discord and include your order ID.</p><h3>Can I share my key?</h3><p>No. Each key is for one person only and sharing it will end your access.</p></template>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart drawer (static demo) -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-y-auto" style="display:none;" aria-labelledby="cart-title" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="flex items-center justify-center min-h-screen px-4 text-center">
+      <div id="cart-overlay" class="fixed inset-0 transition-opacity" style="background-color: var(--cl-overlay);" aria-hidden="true"></div>
+      <div class="inline-block w-full max-w-lg p-6 my-8 overflow-hidden text-left align-middle transition-all transform border border-theme rounded-card bg-surface-raised shadow-modal text-t-primary relative">
+        <div class="flex items-start justify-between gap-4 mb-4">
+          <h3 id="cart-title" class="text-h4 font-heading">Shopping cart</h3>
+          <button id="cart-close" class="text-t-muted focus:outline-none hover:text-t-primary transition-colors duration-theme" aria-label="Close cart">
+            <svg xmlns="http://www.w3.org/2000/svg" class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div id="cart-items" class="space-y-3">
+          <p class="text-t-muted text-sm" id="cart-empty">Your cart is empty.</p>
+        </div>
+        <div class="border-t border-theme mt-4 pt-4 space-y-2">
+          <div class="flex justify-between text-sm"><span class="text-t-muted">Subtotal</span><span id="cart-subtotal">€0.00</span></div>
+          <div class="flex justify-between font-semibold"><span>Total</span><span id="cart-total">€0.00</span></div>
+        </div>
+        <p class="mt-4 text-xs text-t-muted">Static demo cart for GitHub Pages. Connect checkout to your real payment link (SellAuth, Stripe, Discord ticket, etc.).</p>
+        <div class="mt-4 flex gap-3">
+          <a id="checkout-btn" href="https://discord.com" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-btn w-full flex justify-center items-center gap-2 font-medium transition-colors duration-theme shadow-btn" style="background:#ff0a2a;color:#fff;text-decoration:none;">Checkout via Discord</a>
+          <button id="cart-clear" type="button" class="px-4 py-2.5 rounded-btn border border-theme text-t-muted hover:text-t-primary transition-colors" style="background:transparent;">Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
