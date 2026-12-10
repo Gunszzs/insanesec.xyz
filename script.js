@@ -2,6 +2,97 @@
   var root = document.querySelector(".isec");
   if (!root) return;
 
+  /* Showcase slideshow */
+  (function () {
+    var track = document.getElementById("rrs-track");
+    if (!track) return;
+    var slides = track.querySelectorAll(".rr");
+    var dots   = document.querySelectorAll(".rrs-dot");
+    var total  = slides.length;
+    var cur    = 0;
+    var timer;
+
+    function go(n) {
+      cur = ((n % total) + total) % total;
+      track.style.transform = "translateX(-" + (cur * 100) + "%)";
+      dots.forEach(function (d, i) {
+        d.classList.toggle("active", i === cur);
+        d.setAttribute("aria-selected", i === cur ? "true" : "false");
+      });
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(function () { go(cur + 1); }, 5000);
+    }
+
+    var prev = document.getElementById("rrs-prev");
+    var next = document.getElementById("rrs-next");
+    if (prev) prev.addEventListener("click", function () { go(cur - 1); resetTimer(); });
+    if (next) next.addEventListener("click", function () { go(cur + 1); resetTimer(); });
+    dots.forEach(function (d) {
+      d.addEventListener("click", function () { go(parseInt(d.dataset.slide, 10)); resetTimer(); });
+    });
+
+    /* Swipe support */
+    var sx = 0;
+    track.addEventListener("pointerdown", function (e) { sx = e.clientX; });
+    track.addEventListener("pointerup",   function (e) {
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 40) { go(dx < 0 ? cur + 1 : cur - 1); resetTimer(); }
+    });
+
+    resetTimer();
+  }());
+
+  /* Product tabs */
+  document.querySelectorAll(".prod-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var product = tab.dataset.product;
+      document.querySelectorAll(".prod-tab").forEach(function (t) {
+        t.classList.toggle("active", t === tab);
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      var grids = { robrun: document.getElementById("grid-robrun"), rlbot: document.getElementById("grid-rlbot"), rlswitchv2: document.getElementById("grid-rlswitchv2"), insanesecnet: document.getElementById("grid-insanesecnet"), insanesecapi: document.getElementById("grid-insanesecapi") };
+      Object.keys(grids).forEach(function (k) {
+        if (grids[k]) grids[k].style.display = k === product ? "" : "none";
+      });
+      var labels = { robrun: "// ROB RUN ACCESS · PRICES IN EUR", rlbot: "// INSANESEC RL BOT ACCESS · PRICES IN EUR", rlswitchv2: "// RL SWITCH V2 ACCESS · PRICES IN EUR", insanesecnet: "// INSANESEC NET ACCESS · PRICES IN EUR", insanesecapi: "// INSANESEC API ACCESS · PRICES IN EUR" };
+      var sub = document.getElementById("products-sub");
+      if (sub) sub.textContent = labels[product] || labels.robrun;
+    });
+  });
+
+  /* Tier sub-tabs (Insanesec Net) */
+  document.querySelectorAll(".tier-tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var tier = tab.dataset.tier;
+      document.querySelectorAll(".tier-tab").forEach(function (t) {
+        t.classList.toggle("active", t === tab);
+      });
+      var tiers = ["basic", "vip", "vipplus", "ultimate", "ultra"];
+      tiers.forEach(function (t) {
+        var el = document.getElementById("tier-" + t);
+        if (el) el.style.display = t === tier ? "" : "none";
+      });
+    });
+  });
+
+  /* Tier sub-tabs (Insanesec API) */
+  document.querySelectorAll(".tier-tab-api").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var tier = tab.dataset.tierApi;
+      document.querySelectorAll(".tier-tab-api").forEach(function (t) {
+        t.classList.toggle("active", t === tab);
+      });
+      var tiers = ["basic", "vip", "vipplus", "ultimate", "ultra"];
+      tiers.forEach(function (t) {
+        var el = document.getElementById("api-tier-" + t);
+        if (el) el.style.display = t === tier ? "" : "none";
+      });
+    });
+  });
+
   var splash = document.getElementById("isec-splash");
   var sp = document.getElementById("isec-sp");
   var bar = document.getElementById("isec-sbi");

@@ -78,6 +78,55 @@ body.sa-tpl-shop .sa-header { background: rgba(4, 4, 5, 0.8); backdrop-filter: b
 .isec .ld .lp i { position: absolute; inset: 0 auto 0 0; width: 70%; background: var(--r); box-shadow: 0 0 1cqw var(--r); }
 .isec .ld .lb { margin: 0.8cqw 1.2cqw 1.2cqw; text-align: center; background: var(--r); padding: 0.7cqw; font-weight: 700; letter-spacing: 0.35cqw; }
 .isec .ok2 { color: #2dff8a; }
+
+/* Product tabs */
+.prod-tabs { display: flex; gap: 0; margin-bottom: 32px; border: 1px solid var(--l); width: fit-content; max-width: 100%; overflow-x: auto; }
+.prod-tab { font: 700 12px var(--d); letter-spacing: 2px; text-transform: uppercase; padding: 11px 26px; background: transparent; color: var(--m); border: 0; cursor: pointer; transition: 0.2s; }
+.prod-tab.active { background: var(--r); color: #fff; }
+.prod-tab:hover:not(.active) { color: var(--t); background: rgba(255,10,42,0.08); }
+/* Tier sub-tabs (Insanesec Net) */
+.tier-tabs { display: flex; gap: 0; margin-bottom: 24px; border: 1px solid var(--l); width: fit-content; max-width: 100%; overflow-x: auto; }
+.tier-tab, .tier-tab-api { font: 700 11px var(--d); letter-spacing: 1.5px; text-transform: uppercase; padding: 9px 20px; background: transparent; color: var(--m); border: 0; cursor: pointer; transition: 0.2s; white-space: nowrap; }
+.tier-tab.active, .tier-tab-api.active { background: var(--r); color: #fff; }
+.tier-tab:hover:not(.active), .tier-tab-api:hover:not(.active) { color: var(--t); background: rgba(255,10,42,0.08); }
+/* Add-ons section */
+.net-addons-title { font: 700 clamp(22px, 3vw, 32px) var(--d); text-transform: uppercase; margin: 48px 0 8px; }
+.net-addons-title b { color: var(--r); }
+.addon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.addon-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--p); border: 1px solid var(--l); padding: 14px 18px; transition: 0.3s; }
+.addon-card:hover { border-color: var(--r); box-shadow: 0 0 20px rgba(255,10,42,0.15); }
+.addon-name { font: 600 14px var(--d); }
+.addon-desc { color: var(--m); font: 400 11px var(--mono); }
+.addon-price { font: 700 20px var(--d); color: var(--r); }
+.addon-card .btn { padding: 8px 16px; font-size: 10px; white-space: nowrap; }
+
+/* Showcase slideshow */
+.rrs-slideshow { position: relative; overflow: hidden; }
+.rrs-track { display: flex; transition: transform 0.55s cubic-bezier(.4,0,.2,1); will-change: transform; }
+.rrs-track .rr { flex: 0 0 100%; width: 100%; min-width: 100%; }
+/* Prev / Next arrows */
+.rrs-prev, .rrs-next { position: absolute; top: 50%; transform: translateY(-50%); z-index: 10; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(8,8,11,.85); border: 1px solid var(--r); color: var(--r); cursor: pointer; transition: .2s; }
+.rrs-prev svg, .rrs-next svg { width: 22px; height: 22px; }
+.rrs-prev { left: 14px; clip-path: polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%); }
+.rrs-next { right: 14px; clip-path: polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%); }
+.rrs-prev:hover, .rrs-next:hover { background: var(--r); color: #fff; }
+/* Dot indicators */
+.rrs-dots { position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; z-index: 10; }
+.rrs-dot { width: 28px; height: 4px; background: rgba(255,10,42,.25); border: 0; cursor: pointer; transition: .25s; padding: 0; }
+.rrs-dot.active { background: var(--r); box-shadow: 0 0 10px rgba(255,10,42,.7); width: 48px; }
+/* RL Bot card background */
+.rr-rl { background: linear-gradient(135deg, #060810 0%, #0a0a0e 50%, #0d0812 100%); }
+/* RL Switch V2 card background */
+.rr-sw { background: linear-gradient(135deg, #0a0608 0%, #0e0a0a 50%, #120808 100%); }
+.rr-rl::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(0,120,255,0.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(255,10,42,0.12) 0%, transparent 50%); z-index: 0; }
+.rr .rl-gfx { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.rr .rl-gfx svg { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 46%; opacity: 0.9; }
+/* Insanesec Net showcase background */
+.rr-net { background: linear-gradient(135deg, #060a10 0%, #0a0e14 50%, #080c12 100%); }
+.rr-net::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(255,10,42,0.15) 0%, transparent 60%); z-index: 0; }
+/* Insanesec API showcase background */
+.rr-api { background: linear-gradient(135deg, #080610 0%, #0c0a14 50%, #0a0812 100%); }
+.rr-api::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, rgba(255,10,42,0.12) 0%, transparent 55%); z-index: 0; }
 .isec .wrap { max-width: 1250px; margin: auto; padding: 90px max(20px, 5vw); }
 .isec .h { font: 700 clamp(30px, 5vw, 52px) var(--d); text-transform: uppercase; margin-bottom: 8px; }
 .isec .h b { color: var(--r); }
