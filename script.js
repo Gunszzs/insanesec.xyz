@@ -53,13 +53,13 @@
         t.classList.toggle("active", t === tab);
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
-      var grids = { robrun: document.getElementById("grid-robrun"), rlbot: document.getElementById("grid-rlbot"), rlswitchv2: document.getElementById("grid-rlswitchv2"), insanesecnet: document.getElementById("grid-insanesecnet"), insanesecapi: document.getElementById("grid-insanesecapi") };
+      var grids = { robrunext: document.getElementById("grid-robrunext"), robrunint: document.getElementById("grid-robrunint"), rlbot: document.getElementById("grid-rlbot"), rlswitchv2: document.getElementById("grid-rlswitchv2"), insanesecnet: document.getElementById("grid-insanesecnet"), insanesecapi: document.getElementById("grid-insanesecapi") };
       Object.keys(grids).forEach(function (k) {
         if (grids[k]) grids[k].style.display = k === product ? "" : "none";
       });
-      var labels = { robrun: "// ROB RUN ACCESS · PRICES IN EUR", rlbot: "// INSANESEC RL BOT ACCESS · PRICES IN EUR", rlswitchv2: "// RL SWITCH V2 ACCESS · PRICES IN EUR", insanesecnet: "// INSANESEC NET ACCESS · PRICES IN EUR", insanesecapi: "// INSANESEC API ACCESS · PRICES IN EUR" };
+      var labels = { robrunext: "// ROBRUN EXTERNAL ACCESS · PRICES IN EUR", robrunint: "// ROBRUN INTERNAL ACCESS · PRICES IN EUR", rlbot: "// INSANESEC RL BOT ACCESS · PRICES IN EUR", rlswitchv2: "// RL SWITCH V2 ACCESS · PRICES IN EUR", insanesecnet: "// INSANESEC NET ACCESS · PRICES IN EUR", insanesecapi: "// INSANESEC API ACCESS · PRICES IN EUR" };
       var sub = document.getElementById("products-sub");
-      if (sub) sub.textContent = labels[product] || labels.robrun;
+      if (sub) sub.textContent = labels[product] || labels.robrunext;
     });
   });
 
@@ -258,7 +258,7 @@
         if (!isNaN(eur) && !isNaN(days) && days > 0) el.textContent = formatPrice(eur / days, " / day");
       });
       var sub = document.getElementById("products-sub");
-      if (sub) sub.textContent = "// ROB RUN ACCESS · PRICES IN " + currentCurrency;
+      if (sub) sub.textContent = "// ROBRUN EXTERNAL ACCESS · PRICES IN " + currentCurrency;
       var compareSub = document.getElementById("compare-sub");
       if (compareSub) compareSub.textContent = "// PRICES IN " + currentCurrency;
       if (currencySymbol) currencySymbol.textContent = currentSymbol;
