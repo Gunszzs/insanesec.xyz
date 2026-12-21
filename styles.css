@@ -152,6 +152,13 @@ body.sa-tpl-shop .sa-header { background: rgba(4, 4, 5, 0.8); backdrop-filter: b
 .isec .card h3 { font: 700 24px var(--d); text-transform: uppercase; margin-bottom: 6px; }
 .isec .card ul { list-style: none; margin: 16px 0 26px; padding: 0; color: var(--m); font-size: 16px; }
 .isec .card li::before { content: "▸ "; color: var(--r); }
+.isec .card .methods { position: relative; z-index: 2; margin: -14px 0 20px; padding-top: 14px; border-top: 1px solid var(--l); font: 400 12px var(--mono); color: var(--m); line-height: 1.7; letter-spacing: 0.2px; }
+.isec .card .methods-label { color: var(--r); font-weight: 700; letter-spacing: 1px; }
+.methods-box { border: 1px solid var(--l); background: rgba(255,10,42,0.04); padding: 20px 24px; margin-bottom: 28px; }
+.methods-box-title { font: 700 14px var(--d); letter-spacing: 3px; text-transform: uppercase; color: var(--r); margin: 0 0 16px; }
+.methods-box-row { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.06); font: 400 12px var(--mono); color: var(--m); line-height: 1.7; align-items: baseline; }
+.methods-box-row:first-of-type { border-top: 1px solid var(--l); }
+.methods-box-tier { font: 700 11px var(--d); letter-spacing: 2px; color: #fff; background: var(--r); padding: 2px 8px; flex-shrink: 0; white-space: nowrap; }
 .isec .card .bt { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .isec .card .bt b { font: 700 30px var(--d); color: var(--r); }
 .isec .card .bt small { color: var(--m); font: 400 11px var(--mono); }
