@@ -53,13 +53,15 @@
         t.classList.toggle("active", t === tab);
         t.setAttribute("aria-selected", t === tab ? "true" : "false");
       });
-      var grids = { robrunext: document.getElementById("grid-robrunext"), robrunint: document.getElementById("grid-robrunint"), rlbot: document.getElementById("grid-rlbot"), rlswitchv2: document.getElementById("grid-rlswitchv2"), insanesecnet: document.getElementById("grid-insanesecnet"), insanesecapi: document.getElementById("grid-insanesecapi") };
+      var grids = { robrunext: document.getElementById("grid-robrunext"), robrunint: document.getElementById("grid-robrunint"), rlbot: document.getElementById("grid-rlbot"), rlswitchv2: document.getElementById("grid-rlswitchv2"), spoofer: document.getElementById("grid-spoofer"), insanesecnet: document.getElementById("grid-insanesecnet"), insanesecapi: document.getElementById("grid-insanesecapi") };
       Object.keys(grids).forEach(function (k) {
         if (grids[k]) grids[k].style.display = k === product ? "" : "none";
       });
-      var labels = { robrunext: "// ROBRUN EXTERNAL ACCESS · PRICES IN EUR", robrunint: "// ROBRUN INTERNAL ACCESS · PRICES IN EUR", rlbot: "// INSANESEC RL BOT ACCESS · PRICES IN EUR", rlswitchv2: "// RL SWITCH V2 ACCESS · PRICES IN EUR", insanesecnet: "// INSANESEC NET ACCESS · PRICES IN EUR", insanesecapi: "// INSANESEC API ACCESS · PRICES IN EUR" };
+      var labels = { robrunext: "// ROBRUN EXTERNAL ACCESS · PRICES IN EUR", robrunint: "// ROBRUN INTERNAL ACCESS · PRICES IN EUR", rlbot: "// INSANESEC RL BOT ACCESS · PRICES IN EUR", rlswitchv2: "// RL SWITCH V2 ACCESS · PRICES IN EUR", spoofer: "// TEMP SPOOFER & CLEANER · PRICES IN EUR", insanesecnet: "// INSANESEC NET ACCESS · PRICES IN EUR", insanesecapi: "// INSANESEC API ACCESS · PRICES IN EUR" };
       var sub = document.getElementById("products-sub");
       if (sub) sub.textContent = labels[product] || labels.robrunext;
+      var bundleNotice = document.getElementById("robrun-bundle-notice");
+      if (bundleNotice) bundleNotice.style.display = (product === "robrunext" || product === "robrunint") ? "" : "none";
     });
   });
 
