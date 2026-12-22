@@ -124,17 +124,37 @@ body.sa-tpl-shop .sa-header { background: rgba(4, 4, 5, 0.8); backdrop-filter: b
 .rrs-dot { width: 28px; height: 4px; background: rgba(255,10,42,.25); border: 0; cursor: pointer; transition: .25s; padding: 0; }
 .rrs-dot.active { background: var(--r); box-shadow: 0 0 10px rgba(255,10,42,.7); width: 48px; }
 /* RL Bot card background */
-.rr-rl { background: linear-gradient(135deg, #060810 0%, #0a0a0e 50%, #0d0812 100%); }
+.rr-rl {
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(10, 10, 14, 0.85) 100%),
+    url("assets/rlbot.jpg") center/cover no-repeat,
+    linear-gradient(135deg, #060810 0%, #0a0a0e 50%, #0d0812 100%);
+}
 /* RL Switch V2 card background */
-.rr-sw { background: linear-gradient(135deg, #0a0608 0%, #0e0a0a 50%, #120808 100%); }
+.rr-sw {
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(14, 10, 10, 0.85) 100%),
+    url("assets/rlswitch-box.jpg") center 35%/cover no-repeat,
+    linear-gradient(135deg, #0a0608 0%, #0e0a0a 50%, #120808 100%);
+}
 .rr-rl::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(0,120,255,0.18) 0%, transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(255,10,42,0.12) 0%, transparent 50%); z-index: 0; }
 .rr .rl-gfx { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
 .rr .rl-gfx svg { position: absolute; right: 2%; top: 50%; transform: translateY(-50%); width: 46%; opacity: 0.9; }
 /* Insanesec Net showcase background */
-.rr-net { background: linear-gradient(135deg, #060a10 0%, #0a0e14 50%, #080c12 100%); }
-.rr-net::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(255,10,42,0.15) 0%, transparent 60%); z-index: 0; }
+.rr-net {
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(8, 12, 18, 0.85) 100%),
+    url("assets/net-box.jpg") center 35%/cover no-repeat,
+    linear-gradient(135deg, #060a10 0%, #0a0e14 50%, #080c12 100%);
+}
+.rr-net::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 65% 50%, rgba(255,10,42,0.12) 0%, transparent 60%); z-index: 0; }
 /* Insanesec API showcase background */
-.rr-api { background: linear-gradient(135deg, #080610 0%, #0c0a14 50%, #0a0812 100%); }
+.rr-api {
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.35) 0%, rgba(10, 8, 18, 0.85) 100%),
+    url("assets/insanesec-api-box.jpg") center 35%/cover no-repeat,
+    linear-gradient(135deg, #080610 0%, #0c0a14 50%, #0a0812 100%);
+}
 .rr-api::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 45%, rgba(255,10,42,0.12) 0%, transparent 55%); z-index: 0; }
 .isec .wrap { max-width: 1250px; margin: auto; padding: 90px max(20px, 5vw); }
 .isec .h { font: 700 clamp(30px, 5vw, 52px) var(--d); text-transform: uppercase; margin-bottom: 8px; }

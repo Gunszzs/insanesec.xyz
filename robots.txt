@@ -1,0 +1,144 @@
+# Insanesec — block AI / LLM training and scraping crawlers.
+# robots.txt is advisory; enforce with firewall/WAF on production.
+
+# —— OpenAI ——
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+# —— Anthropic ——
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: claudebot
+Disallow: /
+
+# —— Google AI / extended use ——
+User-agent: Google-Extended
+Disallow: /
+
+# —— Meta ——
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+# —— Microsoft / Copilot ecosystem ——
+User-agent: Copilot
+Disallow: /
+
+# —— Perplexity ——
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Perplexity-User
+Disallow: /
+
+# —— Common Crawl (widely used for AI datasets) ——
+User-agent: CCBot
+Disallow: /
+
+# —— ByteDance / others ——
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+# —— Cohere, You.com, Diffbot, etc. ——
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: YouBot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: img2dataset
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: PhindBot
+Disallow: /
+
+User-agent: Ai2Bot
+Disallow: /
+
+User-agent: CohereBot
+Disallow: /
+
+User-agent: Kangaroo Bot
+Disallow: /
+
+User-agent: webzio-extended
+Disallow: /
+
+User-agent: FriendlyCrawler
+Disallow: /
+
+User-agent: Timpibot
+Disallow: /
+
+User-agent: GoogleOther
+Disallow: /
+
+User-agent: GoogleOther-Image
+Disallow: /
+
+User-agent: GoogleOther-Video
+Disallow: /
+
+# —— SEO / dataset / bulk scrapers ——
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: SemrushBot-BA
+Disallow: /
+
+User-agent: SemrushBot-SI
+Disallow: /
+
+User-agent: SemrushBot-SWA
+Disallow: /
+
+# —— Standard search (keep discoverability; tighten if you prefer) ——
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: *
+Disallow: /assets/insec-ribbon.gif
+Disallow: /*?
+Crawl-delay: 2
