@@ -48,50 +48,62 @@
   /* Product store (tabs + gallery + hero) */
   (function () {
     var grids = {
-      robrunext: document.getElementById("grid-robrunext"),
-      robrunint: document.getElementById("grid-robrunint"),
       rlbot: document.getElementById("grid-rlbot"),
       rlswitchv2: document.getElementById("grid-rlswitchv2"),
+      finalsswitchv2: document.getElementById("grid-finalsswitchv2"),
+      fortniteswitchv2: document.getElementById("grid-fortniteswitchv2"),
       spoofer: document.getElementById("grid-spoofer"),
+      surfsharkvpn: document.getElementById("grid-surfsharkvpn"),
+      spotifylifetime: document.getElementById("grid-spotifylifetime"),
       insanesecnet: document.getElementById("grid-insanesecnet"),
-      insanesecapi: document.getElementById("grid-insanesecapi")
+      insanesecapi: document.getElementById("grid-insanesecapi"),
+      homeholderapi: document.getElementById("grid-homeholderapi")
     };
     var labels = {
-      robrunext: "Robrun external · prices in EUR",
-      robrunint: "Robrun internal · prices in EUR",
       rlbot: "Insanesec RL bot · updating — prices in EUR",
-      rlswitchv2: "RL Switch V2 · updating — prices in EUR",
-      spoofer: "Temp spoofer & cleaner · prices in EUR",
+      rlswitchv2: "RL Switch V2 · prices in EUR",
+      finalsswitchv2: "Finals Switch V2 · prices in EUR",
+      fortniteswitchv2: "Fortnite Switch V2 · prices in EUR",
+      spoofer: "Insanesec Spoofer & Cleaner · prices in EUR",
+      surfsharkvpn: "VPN · prices in EUR",
+      spotifylifetime: "Lifetime Spotify · prices in EUR",
       insanesecnet: "Insanesec Net · prices in EUR",
-      insanesecapi: "Insanesec API · prices in EUR"
+      insanesecapi: "Insanesec API · prices in EUR",
+      homeholderapi: "Homeholder API · prices in EUR"
     };
     var heroCovers = {
-      robrunext: "ast-cover--robrun",
-      robrunint: "ast-cover--robrun",
       rlswitchv2: "ast-cover--rlswitch",
+      finalsswitchv2: "ast-cover--finals",
+      fortniteswitchv2: "ast-cover--fortnite",
       rlbot: "ast-cover--rlbot",
       spoofer: "ast-cover--spoofer",
+      surfsharkvpn: "ast-cover--vpn",
+      spotifylifetime: "ast-cover--spotify",
       insanesecnet: "ast-cover--net",
-      insanesecapi: "ast-cover--api"
+      insanesecapi: "ast-cover--api",
+      homeholderapi: "ast-cover--homeholder"
     };
     var heroMeta = {
-      robrunext: { name: "Robrun External", status: "UNDETECTED", online: false, tagline: "Weekly, monthly & lifetime keys. External bundle includes internal." },
-      robrunint: { name: "Robrun Internal", status: "UNDETECTED", online: false, tagline: "Same bundle as external — one key unlocks both." },
-      rlswitchv2: { name: "RL Switch V2", status: "UPDATING", online: false, updating: true, tagline: "We're pushing a new build. Plans stay listed for reference — checkout is disabled for now." },
+      rlswitchv2: { name: "RL Switch V2", status: "UNDETECTED", online: false, tagline: "Weekly, monthly and lifetime keys with instant delivery." },
+      finalsswitchv2: { name: "Finals Switch V2", status: "UNDETECTED", online: false, tagline: "Crash Switch for The Finals. Weekly, monthly and lifetime keys." },
+      fortniteswitchv2: { name: "Fortnite Switch V2", status: "UNDETECTED", online: false, tagline: "Crash Switch for Fortnite. Weekly, monthly and lifetime keys." },
       rlbot: { name: "Insanesec RL Bot", status: "UPDATING", online: false, updating: true, tagline: "We're pushing a new build. Plans stay listed for reference — checkout is disabled for now." },
-      spoofer: { name: "Temp Spoofer & Cleaner", status: "UNDETECTED", online: false, tagline: "EAC-focused monthly spoofer with instant delivery." },
+      spoofer: { name: "Insanesec Spoofer & Cleaner", status: "UNDETECTED", online: false, tagline: "EAC spoofer for Fortnite, Rust and all Easy Anti-Cheat games — monthly and lifetime keys." },
+      surfsharkvpn: { name: "VPN", status: "ONLINE", online: true, tagline: "Choose any server location. On a static IP or after a ban and don't want to manage IP yourself? Run VPN with the spoofer so EAC won't flag you. Lifetime €15." },
+      spotifylifetime: { name: "Lifetime Spotify", status: "ONLINE", online: true, tagline: "Spotify Premium for life — ad-free, offline, unlimited skips. €25 one-time." },
       insanesecnet: { name: "Insanesec Net", status: "ONLINE", online: true, tagline: "15 monthly plans across Basic → Ultra tiers." },
-      insanesecapi: { name: "Insanesec API", status: "ONLINE", online: true, tagline: "API-based stress testing — same tiers & add-ons as Net." }
+      insanesecapi: { name: "Insanesec API", status: "ONLINE", online: true, tagline: "API-based stress testing — same tiers & add-ons as Net." },
+      homeholderapi: { name: "Homeholder API", status: "ONLINE", online: true, tagline: "DNS & NTP reflection lists — monthly API plans from €35." }
     };
-    var pickPrimary = { robrunext: "robrunext", robrunint: "robrunext", rlswitchv2: "rlswitchv2", rlbot: "rlbot", spoofer: "spoofer", insanesecnet: "insanesecnet", insanesecapi: "insanesecapi" };
+    var pickPrimary = { rlswitchv2: "rlswitchv2", finalsswitchv2: "finalsswitchv2", fortniteswitchv2: "fortniteswitchv2", rlbot: "rlbot", spoofer: "spoofer", surfsharkvpn: "surfsharkvpn", spotifylifetime: "spotifylifetime", insanesecnet: "insanesecnet", insanesecapi: "insanesecapi", homeholderapi: "homeholderapi" };
 
     function setStoreHero(product) {
       var visual = document.getElementById("ast-store-hero-visual");
       var statusEl = document.getElementById("ast-store-hero-status");
       var nameEl = document.getElementById("ast-store-hero-name");
       var tagEl = document.getElementById("ast-store-hero-tagline");
-      var meta = heroMeta[product] || heroMeta.robrunext;
-      var cover = heroCovers[product] || heroCovers.robrunext;
+      var meta = heroMeta[product] || heroMeta.spoofer;
+      var cover = heroCovers[product] || heroCovers.spoofer;
       if (visual) {
         visual.className = "ast-store-hero__visual ast-cover " + cover;
       }
@@ -105,7 +117,7 @@
     }
 
     function selectStoreProduct(product, sourceTab) {
-      if (!product || !grids[product]) product = "robrunext";
+      if (!product || !grids[product]) product = "spoofer";
       document.querySelectorAll(".prod-tab").forEach(function (t) {
         var on = t.dataset.product === product;
         t.classList.toggle("active", on);
@@ -121,9 +133,7 @@
         btn.setAttribute("aria-selected", on ? "true" : "false");
       });
       var sub = document.getElementById("products-sub");
-      if (sub) sub.textContent = labels[product] || labels.robrunext;
-      var bundleNotice = document.getElementById("robrun-bundle-notice");
-      if (bundleNotice) bundleNotice.style.display = (product === "robrunext" || product === "robrunint") ? "" : "none";
+      if (sub) sub.textContent = labels[product] || labels.spoofer;
       setStoreHero(product);
       if (sourceTab && sourceTab.focus) sourceTab.focus();
     }
@@ -143,7 +153,7 @@
       });
     });
 
-    selectStoreProduct("robrunext");
+    selectStoreProduct("spoofer");
   }());
 
   /* Tier sub-tabs (Insanesec Net) */
@@ -352,7 +362,10 @@
         if (!isNaN(eur) && !isNaN(days) && days > 0) el.textContent = formatPrice(eur / days, " / day");
       });
       var sub = document.getElementById("products-sub");
-      if (sub) sub.textContent = "Robrun external · prices in " + currentCurrency;
+      if (sub) {
+        var prefix = sub.textContent.split("·")[0].trim() || "Insanesec Spoofer & Cleaner";
+        sub.textContent = prefix + " · prices in " + currentCurrency;
+      }
       var compareSub = document.getElementById("compare-sub");
       if (compareSub) compareSub.textContent = "· " + currentCurrency;
       if (currencySymbol) currencySymbol.textContent = currentSymbol;
@@ -724,21 +737,8 @@
       });
 
       var heroBgIframe = document.getElementById("ast-hero-bg-video");
-      var heroBgWrap = document.querySelector(".ast-hero-backdrop");
       if (heroBgIframe) {
-        var bgId = "bLVcNjUyhtY";
-        heroBgIframe.src = relayEmbed(bgId, {
-          muted: true,
-          forModal: false,
-          controls: false,
-          loop: true,
-        });
-        heroBgIframe.addEventListener("load", function () {
-          if (heroBgWrap) heroBgWrap.classList.add("is-video-playing");
-        });
-        window.setTimeout(function () {
-          if (heroBgWrap) heroBgWrap.classList.add("is-video-playing");
-        }, 2500);
+        heroBgIframe.removeAttribute("src");
       }
 
       var heroAutoplay = document.querySelector(".ast-video-hero[data-youtube-autoplay]");

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 520" fill="none">
+  <rect width="400" height="520" fill="#0a0c10"/>
+  <circle cx="200" cy="220" r="88" fill="rgba(29,185,84,.15)" stroke="#1db954" stroke-width="2"/>
+  <path d="M148 188c52-18 108-18 160 0M156 228c44-14 92-14 136 0M164 268c36-10 76-10 112 0" stroke="#1db954" stroke-width="10" stroke-linecap="round"/>
+  <rect x="118" y="360" width="164" height="56" rx="10" fill="rgba(255,26,61,.1)" stroke="#ff1a3d" stroke-width="1.2"/>
+  <text x="200" y="394" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="13" font-weight="700" letter-spacing="3">LIFETIME</text>
+</svg>

@@ -621,10 +621,6 @@
   border-radius: var(--radius);
 }
 
-.isec.isec--astrion .robrun-bundle-notice {
-  border-radius: var(--radius);
-}
-
 .isec.isec--astrion footer.site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   font-family: "Plus Jakarta Sans", sans-serif;

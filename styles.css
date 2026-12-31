@@ -85,10 +85,6 @@ body.sa-tpl-shop .sa-header { background: rgba(4, 4, 5, 0.8); backdrop-filter: b
 .coming-soon-wrap .grid { pointer-events: none; }
 .coming-soon-overlay span { font: 700 22px var(--d); letter-spacing: 4px; text-transform: uppercase; color: #fff; background: var(--r); padding: 14px 36px; box-shadow: 0 0 30px rgba(255,10,42,0.4); animation: coming-pulse 2s ease-in-out infinite; }
 @keyframes coming-pulse { 0%, 100% { box-shadow: 0 0 30px rgba(255,10,42,0.4); } 50% { box-shadow: 0 0 50px rgba(255,10,42,0.7); } }
-.robrun-bundle-notice { display: flex; align-items: center; gap: 14px; padding: 18px 24px; margin-bottom: 28px; border: 2px solid var(--r); background: linear-gradient(135deg, rgba(255,10,42,0.18) 0%, rgba(122,0,20,0.22) 100%); font: 600 15px var(--b); color: #fff; letter-spacing: 0.4px; line-height: 1.5; box-shadow: 0 0 20px rgba(255,10,42,0.25), inset 0 0 30px rgba(255,10,42,0.05); animation: bundle-pulse 2.5s ease-in-out infinite; }
-@keyframes bundle-pulse { 0%, 100% { box-shadow: 0 0 20px rgba(255,10,42,0.25), inset 0 0 30px rgba(255,10,42,0.05); } 50% { box-shadow: 0 0 30px rgba(255,10,42,0.45), inset 0 0 40px rgba(255,10,42,0.1); } }
-.robrun-bundle-notice svg { color: #fff; flex-shrink: 0; width: 22px; height: 22px; filter: drop-shadow(0 0 6px rgba(255,10,42,0.6)); }
-.robrun-bundle-notice strong { font-family: var(--d); font-weight: 700; letter-spacing: 3px; color: #fff; font-size: 14px; background: var(--r); padding: 3px 10px; display: inline-block; }
 .prod-tabs { display: flex; gap: 0; margin-bottom: 32px; border: 1px solid var(--l); width: fit-content; max-width: 100%; overflow-x: auto; }
 .prod-tab { font: 700 12px var(--d); letter-spacing: 2px; text-transform: uppercase; padding: 11px 26px; background: transparent; color: var(--m); border: 0; cursor: pointer; transition: 0.2s; }
 .prod-tab.active { background: var(--r); color: #fff; }

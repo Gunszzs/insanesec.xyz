@@ -332,7 +332,7 @@ body.sa-tpl-shop .sa-header {
   opacity: 0.28;
 }
 
-/* Hero: blurred Rob Run YouTube + black/red wash (z-index 1 so ::after grid doesn’t hide it) */
+/* Hero: blurred product poster + black/red wash (z-index 1 so ::after grid doesn’t hide it) */
 .ast-hero-backdrop {
   position: absolute;
   left: 0;
@@ -350,8 +350,8 @@ body.sa-tpl-shop .sa-header {
   position: absolute;
   inset: -12%;
   background:
-    center / cover no-repeat url("assets/robrun.webp"),
-    center / cover no-repeat url("assets/robrun-box.jpg"),
+    center / cover no-repeat url("assets/spoofer-box.jpg"),
+    center / cover no-repeat url("assets/covers/spoofer.svg"),
     #120608;
   filter: blur(11px);
   transform: scale(1.1);
@@ -508,9 +508,8 @@ body.sa-tpl-shop .sa-header {
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
 }
 
-.ast-product-card__visual {
-  background-size: cover !important;
-  background-position: center 15% !important;
+.ast-product-card__visual.ast-cover {
+  background-repeat: no-repeat, no-repeat, no-repeat;
 }
 
 
@@ -590,15 +589,6 @@ body.sa-tpl-shop .sa-header {
   border-color: transparent !important;
   color: #fff !important;
   box-shadow: 0 8px 24px var(--ast-red-glow);
-}
-
-.isec.isec--astrion .robrun-bundle-notice {
-  border-radius: 14px !important;
-  border: 1px solid rgba(255, 26, 61, 0.35) !important;
-  background: linear-gradient(135deg, rgba(255, 26, 61, 0.12), rgba(12, 12, 16, 0.9)) !important;
-  font-size: 14px !important;
-  animation: none !important;
-  box-shadow: none !important;
 }
 
 .isec.isec--astrion .grid {
@@ -681,6 +671,113 @@ body.sa-tpl-shop .sa-header {
 }
 
 /* Secondary sections */
+/* Post-store: how + compare + status */
+.isec.isec--astrion .ast-post-store {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 20px 24px;
+}
+
+.isec.isec--astrion .ast-post-store.ast-post-store__status {
+  padding-top: 8px;
+  padding-bottom: 56px;
+}
+
+.isec.isec--astrion .ast-post-store .ast-section-title {
+  margin: 0 0 24px;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.isec.isec--astrion .ast-post-store .ast-title-dim {
+  color: var(--ast-muted);
+  font-weight: 600;
+}
+
+.isec.isec--astrion .ast-post-store .ast-title-accent {
+  color: #fff;
+}
+
+.isec.isec--astrion .ast-post-store .how {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.isec.isec--astrion .ast-post-store .how div {
+  padding: 26px !important;
+}
+
+.isec.isec--astrion .ast-post-store__eyebrow {
+  margin: -12px 0 20px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ast-muted);
+}
+
+.isec.isec--astrion .ast-post-store__compare {
+  padding-bottom: 40px;
+}
+
+.isec.isec--astrion .ast-status-table-wrap {
+  border-radius: 14px;
+  border: 1px solid var(--ast-border);
+  overflow: hidden;
+  background: rgba(10, 10, 12, 0.5);
+}
+
+.isec.isec--astrion .ast-status-table {
+  width: 100%;
+  border-collapse: collapse;
+  display: table;
+}
+
+.isec.isec--astrion .ast-status-table thead th {
+  text-align: left;
+  padding: 14px 18px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ast-muted);
+  background: rgba(255, 26, 61, 0.08);
+  border-bottom: 1px solid var(--ast-border);
+}
+
+.isec.isec--astrion .ast-status-table tbody td {
+  padding: 16px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+}
+
+.isec.isec--astrion .ast-status-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.isec.isec--astrion .ast-status-table tbody tr:hover td {
+  background: rgba(255, 26, 61, 0.04);
+}
+
+.isec.isec--astrion .ast-status-table .st {
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.isec.isec--astrion .ast-status-table .st--online {
+  color: #3dd68c !important;
+}
+
+@media (max-width: 900px) {
+  .isec.isec--astrion .ast-post-store .how {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 .isec.isec--astrion #how.wrap,
 .isec.isec--astrion #status.wrap {
   max-width: 1180px;
@@ -907,21 +1004,29 @@ body.sa-tpl-shop .sa-header {
   background-position: center !important;
 }
 
-.ast-cover--robrun {
-  background-image:
-    linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 70%),
-    url("assets/robrun-box.jpg"),
-    url("assets/robrun.webp"),
-    url("assets/covers/robrun.svg") !important;
-  background-position: center 35%, center, center, center !important;
-}
-
 .ast-cover--rlswitch {
   background-image:
     linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 70%),
     url("assets/rlswitch-box.jpg"),
     url("assets/covers/rlswitch.svg") !important;
   background-position: center 35%, center, center !important;
+  background-size: cover, cover, cover !important;
+}
+.ast-cover--finals {
+  background-image:
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+    url("assets/finals-switch-box.jpg"),
+    url("assets/covers/finals.svg") !important;
+  background-position: center, center, center !important;
+  background-size: 100% 100%, contain, contain !important;
+}
+.ast-cover--fortnite {
+  background-image:
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+    url("assets/fortnite-switch-box.jpg"),
+    url("assets/covers/fortnite.svg") !important;
+  background-position: center, center, center !important;
+  background-size: 100% 100%, contain, contain !important;
 }
 .ast-cover--rlbot {
   background-image:
@@ -929,13 +1034,15 @@ body.sa-tpl-shop .sa-header {
     url("assets/rlbot.jpg"),
     url("assets/covers/rlbot.svg") !important;
   background-position: center 35%, center, center !important;
+  background-size: cover, cover, cover !important;
 }
 .ast-cover--spoofer {
   background-image:
-    linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 70%),
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
     url("assets/spoofer-box.jpg"),
     url("assets/covers/spoofer.svg") !important;
-  background-position: center 35%, center, center !important;
+  background-position: center, center, center !important;
+  background-size: 100% 100%, contain, contain !important;
 }
 .ast-cover--net {
   background-image:
@@ -943,7 +1050,79 @@ body.sa-tpl-shop .sa-header {
     url("assets/net-box.jpg"),
     url("assets/covers/net.svg") !important;
   background-position: center 35%, center, center !important;
+  background-size: cover, cover, cover !important;
 }
+
+
+.ast-cover--spotify {
+  background-image:
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+    url("assets/spotify-box.jpg"),
+    url("assets/covers/spotify.svg") !important;
+  background-position: center, center, center !important;
+  background-size: 100% 100%, contain, contain !important;
+}
+
+.ast-product-desc__list--checks {
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.ast-product-desc__list--checks li {
+  position: relative;
+  padding-left: 1.65rem;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ast-muted);
+}
+
+.ast-product-desc__list--checks li::before {
+  content: "\2714";
+  position: absolute;
+  left: 0;
+  color: #1db954;
+  font-weight: 700;
+}
+
+.ast-cover--vpn {
+  background-image:
+    linear-gradient(180deg, transparent 55%, rgba(0, 0, 0, 0.45) 100%),
+    url("assets/vpn-box.jpg"),
+    url("assets/covers/vpn.svg") !important;
+  background-position: center, center, center !important;
+  background-size: 100% 100%, contain, contain !important;
+}
+
+.ast-product-desc__warning {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 193, 7, 0.35);
+  background: rgba(255, 193, 7, 0.08);
+  font-size: 14px;
+  line-height: 1.55;
+  color: #e8e0c8;
+}
+
+.ast-product-desc__warning strong {
+  color: #ffc107;
+}
+
+.isec.isec--astrion .ast-store-panels .card .st--online {
+  color: #3dd68c !important;
+}
+
+.ast-cover--homeholder {
+  background-image:
+    linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 70%),
+    url("assets/homeholder-api-box.jpg"),
+    url("assets/covers/homeholder.svg") !important;
+  background-position: center 35%, center, center !important;
+  background-size: cover, cover, cover !important;
+}
+
 .ast-cover--api {
   background-image:
     linear-gradient(180deg, transparent 15%, rgba(0, 0, 0, 0.72) 70%),
@@ -1013,14 +1192,14 @@ body.sa-tpl-shop .sa-header {
 }
 
 .ast-video-hero {
-  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7)), url("assets/robrun.webp") !important;
+  background-image: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.7)), url("assets/spoofer-box.jpg"), url("assets/covers/spoofer.svg") !important;
   background-size: cover !important;
   background-position: center !important;
 }
 
-.ast-video-thumb--1 { background-image: linear-gradient(180deg, transparent, #000), url("assets/spoofer-box.jpg"), url("assets/covers/spoofer.svg") !important; background-size: cover !important; background-position: center 35%, center, center !important; }
-.ast-video-thumb--2 { background-image: linear-gradient(180deg, transparent, #000), url("assets/robrun-box.jpg"), url("assets/covers/robrun.svg") !important; background-size: cover !important; background-position: center 35%, center, center !important; }
-.ast-video-thumb--3 { background-image: linear-gradient(180deg, transparent, #000), url("assets/rlswitch-box.jpg"), url("assets/covers/rlswitch.svg") !important; background-size: cover !important; background-position: center 35%, center, center !important; }
+.ast-video-thumb--1 { background-image: linear-gradient(180deg, transparent, #000), url("assets/spoofer-box.jpg"), url("assets/covers/spoofer.svg") !important; background-size: cover !important; background-position: center, center, center !important; }
+.ast-video-thumb--2 { background-image: linear-gradient(180deg, transparent, #000), url("assets/net-box.jpg"), url("assets/covers/net.svg") !important; background-size: cover !important; background-position: center, center, center !important; }
+.ast-video-thumb--3 { background-image: linear-gradient(180deg, transparent, #000), url("assets/rlswitch-box.jpg"), url("assets/covers/rlswitch.svg") !important; background-size: cover !important; background-position: center, center, center !important; }
 
 .ast-yt-modal {
   position: fixed;
@@ -1157,7 +1336,37 @@ body.sa-tpl-shop .sa-header {
 }
 
 .ast-store-pick__art.ast-cover {
-  background-size: cover !important;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-color: #101218;
+}
+
+/* Fit full 3D box art for newer product boxes only */
+.isec.isec--astrion .ast-store-pick__art.ast-cover.ast-cover--spoofer,
+.isec.isec--astrion .ast-store-pick__art.ast-cover.ast-cover--vpn,
+.isec.isec--astrion .ast-store-pick__art.ast-cover.ast-cover--spotify,
+.isec.isec--astrion .ast-store-pick__art.ast-cover.ast-cover--finals,
+.isec.isec--astrion .ast-store-pick__art.ast-cover.ast-cover--fortnite {
+  background-size: 100% 100%, contain, contain !important;
+  background-position: center, center, center !important;
+}
+
+.isec.isec--astrion .ast-product-card__visual.ast-cover.ast-cover--spoofer,
+.isec.isec--astrion .ast-product-card__visual.ast-cover.ast-cover--vpn,
+.isec.isec--astrion .ast-product-card__visual.ast-cover.ast-cover--spotify,
+.isec.isec--astrion .ast-product-card__visual.ast-cover.ast-cover--finals,
+.isec.isec--astrion .ast-product-card__visual.ast-cover.ast-cover--fortnite {
+  background-size: 100% 100%, contain, contain !important;
+  background-position: center, center, center !important;
+}
+
+.isec.isec--astrion .ast-store-hero__visual.ast-cover.ast-cover--spoofer,
+.isec.isec--astrion .ast-store-hero__visual.ast-cover.ast-cover--vpn,
+.isec.isec--astrion .ast-store-hero__visual.ast-cover.ast-cover--spotify,
+.isec.isec--astrion .ast-store-hero__visual.ast-cover.ast-cover--finals,
+.isec.isec--astrion .ast-store-hero__visual.ast-cover.ast-cover--fortnite {
+  background-size: 100% 100%, contain, contain !important;
+  background-position: center, center, center !important;
+  background-color: #0c0e14;
 }
 
 .ast-store-hero {
@@ -1269,6 +1478,92 @@ body.sa-tpl-shop .sa-header {
 
 .isec.isec--astrion .ast-store-panels .card ul li::marker {
   color: var(--ast-red);
+}
+
+
+.isec.isec--astrion .ast-product-desc {
+  grid-column: 1 / -1;
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--ast-border);
+  background: linear-gradient(165deg, rgba(18, 18, 22, 0.95), rgba(10, 10, 12, 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ast-product-desc__title {
+  margin: 0 0 12px;
+  font: 700 11px/1 Inter, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ast-red);
+}
+
+.ast-product-desc__lead {
+  margin: 0 0 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ast-text, #ececf0);
+  max-width: 72ch;
+}
+
+.ast-product-desc__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-bottom: 16px;
+}
+
+.ast-product-desc__heading {
+  margin: 0 0 10px;
+  font: 700 12px/1 Inter, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.ast-product-desc__block ul {
+  margin: 0;
+  padding-left: 1.15rem;
+  color: var(--ast-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ast-product-desc__block li + li {
+  margin-top: 6px;
+}
+
+.ast-product-desc__block li::marker {
+  color: var(--ast-red);
+}
+
+.ast-product-desc__compat {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ast-muted);
+}
+
+.ast-product-desc__compat strong {
+  color: #fff;
+  font-weight: 700;
+}
+
+.isec.isec--astrion .ast-product-panel > .grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 900px) {
+  .ast-product-desc__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .isec.isec--astrion .ast-product-panel > .grid {
+    grid-template-columns: 1fr !important;
+  }
 }
 
 .isec.isec--astrion .ast-store-panels .methods-box {
